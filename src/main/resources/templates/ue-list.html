@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="container">
+    <h1>Products</h1>
+    <a href="/ue/create" class="btn btn-primary">Add new UE</a>
+    <table class="table mt-3">
+        <thead>
+        <tr>
+            <th>Code</th>
+            <th>Libel</th>
+            <th>Departement</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${ues}">
+            <td th:text="${item.code}"></td>
+            <td th:text="${item.libelle}"></td>
+            <td th:text="${item.departement}"></td>
+            <td>
+                <a th:href="@{detail(id=${item.id})}">Details</a>
+                <a th:href="@{edit(id=${item.id})}">Edit</a>
+                <a onclick="return confirm('Etes-vous sûre?')" th:href="@{delete(id=${item.id})}">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
